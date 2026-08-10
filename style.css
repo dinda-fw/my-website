@@ -509,20 +509,18 @@ nav.scrolled {
 }
 
 #project {
-  background: linear-gradient(135deg, #0a0f13, #111821);
+  background: linear-gradient(135deg, #0d1319, #182028);
   color: #e6ffe6;
-  padding: 80px 40px;
   text-align: center;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
+  padding: 80px 20px 80px;
+  height: 100vh;
+  overflow-y: auto;
+  scroll-behavior: smooth;
   box-sizing: border-box;
 }
 
 #project .section-title {
-  font-size: 2rem;
+  font-size: 2.2rem;
   font-weight: 700;
   background: linear-gradient(90deg, #00ff99, #00ffaa);
   -webkit-background-clip: text;
@@ -542,131 +540,142 @@ nav.scrolled {
   }
 }
 
-/* === PROJECT SECTION (Final No Scroll Version) === */
-#project {
-  background: linear-gradient(135deg, #0d1319, #182028);
-  color: #e6ffe6;
-  text-align: center;
-  padding: 40px 10px 40px;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  overflow: hidden; /* cegah layer acak & scrollbar */
-}
-
 /* Subtitle */
 #project .section-subtitle {
   font-size: 1rem;
   color: #b8ffcc;
-  margin-bottom: 30px;
+  margin-bottom: 35px;
 }
 
 /* === PROJECT CONTAINER === */
 .project-container {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 25px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  flex-wrap: nowrap;
-  overflow: hidden;
-  padding: 0 40px;
+  padding: 0 20px 60px;
   box-sizing: border-box;
-  transform: translateY(-10px); /* biar posisi agak naik */
 }
 
 /* === CARD === */
 .project-card {
   background: rgba(0, 255, 128, 0.05);
   border: 1.5px solid rgba(0, 255, 128, 0.3);
-  border-radius: 15px;
+  border-radius: 16px;
   overflow: hidden;
-  transition: all 0.3s ease;
-  flex: 1 1 calc(25% - 25px); /* otomatis bagi 4 kartu per layar */
-  max-width: 280px;
-  height: 260px;
+  transition: all 0.35s ease;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
 }
 
 .project-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-8px);
   border-color: #00ffaa;
   background: rgba(0, 255, 128, 0.12);
-  box-shadow: 0 0 15px rgba(0, 255, 128, 0.3);
+  box-shadow: 0 0 25px rgba(0, 255, 128, 0.35);
 }
 
 /* Gambar */
 .project-card img {
   width: 100%;
-  height: 120px;
+  height: 160px;
   object-fit: cover;
   border-bottom: 1.5px solid rgba(0, 255, 128, 0.25);
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover img {
+  transform: scale(1.03);
 }
 
 /* === INFO === */
 .project-card .info {
-  padding: 10px 12px;
+  padding: 18px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
 }
 
 .project-card h3 {
   color: #00ffaa;
-  font-size: 1rem;
-  margin: 4px 0 6px;
-  transform: translateY(-5px); /* judul naik dikit */
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  text-shadow: 0 0 8px rgba(0, 255, 170, 0.3);
 }
 
 .project-card p {
   color: #ccffe6;
-  font-size: 0.78rem;
-  line-height: 1.25;
-  margin-bottom: 10px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  margin-bottom: 18px;
+  flex-grow: 1;
 }
 
-/* === BUTTON === */
-.btn-visit {
-  display: inline-block;
-  background: #00ffaa;
-  color: #0a0f13;
-  text-decoration: none;
+/* === CARD BUTTONS === */
+.card-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  flex-wrap: wrap;
+}
+
+.btn-visit, .btn-github {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.82rem;
   font-weight: 600;
-  padding: 5px 16px;
-  border-radius: 25px;
+  padding: 7px 16px;
+  border-radius: 22px;
+  text-decoration: none;
   transition: all 0.3s ease;
-  align-self: center;
+  box-shadow: 0 0 10px rgba(0, 255, 170, 0.2);
+}
+
+.btn-visit {
+  background: linear-gradient(135deg, #00ffaa, #00b4d8);
+  color: #0a0f13;
+  border: 1px solid #00ffaa;
 }
 
 .btn-visit:hover {
-  background: #0a0f13;
+  background: transparent;
   color: #00ffaa;
-  box-shadow: 0 0 12px #00ffaa;
-  border: 1.5px solid #00ffaa;
+  box-shadow: 0 0 18px rgba(0, 255, 170, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-github {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e6ffe6;
+  border: 1px solid rgba(0, 255, 170, 0.4);
+}
+
+.btn-github:hover {
+  background: #00ffaa;
+  color: #0a0f13;
+  box-shadow: 0 0 18px rgba(0, 255, 170, 0.5);
+  border-color: #00ffaa;
+  transform: translateY(-2px);
 }
 
 /* === RESPONSIVE ADJUSTMENT === */
-@media screen and (max-width: 1024px) {
-  .project-card {
-    flex: 1 1 calc(33.3% - 20px);
-    height: 250px;
-  }
-}
-
 @media screen and (max-width: 768px) {
-  .project-card {
-    flex: 1 1 calc(50% - 20px);
-    height: 230px;
-  }
-}
-
-@media screen and (max-width: 480px) {
-  .project-card {
-    flex: 1 1 100%;
-    height: 220px;
+  .project-container {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    padding: 0 15px 40px;
   }
 }
 
@@ -873,9 +882,16 @@ nav.scrolled {
 
 
 
-#intro, #experience, #skill, #project, #contact {
+#intro, #skill, #contact {
   height: 100vh;
   overflow: hidden;
+  box-sizing: border-box;
+}
+
+#experience, #project {
+  height: 100vh;
+  overflow-y: auto;
+  scroll-behavior: smooth;
   box-sizing: border-box;
 }
 
